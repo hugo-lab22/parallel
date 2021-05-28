@@ -37,19 +37,19 @@ orml-traits                     = { git = 'https://github.com/open-web3-stack/op
 orml-utilities = { git = 'https://github.com/open-web3-stack/open-runtime-module-library.git', default-features = false }
 # orml-xcm-support                = { git = 'https://github.com/open-web3-stack/open-runtime-module-library.git', default-features = false }
 # orml-xtokens                    = { git = 'https://github.com/open-web3-stack/open-runtime-module-library.git', default-features = false }
-pallet-aura               = { git = 'https://github.com/paritytech/substrate.git', version = '3.0.0', branch = 'polkadot-v0.9.2', default-features = false }
-pallet-balances           = { git = 'https://github.com/paritytech/substrate.git', version = '3.0.0', branch = 'polkadot-v0.9.2', default-features = false }
-pallet-collective         = { git = 'https://github.com/paritytech/substrate.git', version = '3.0.0', branch = 'polkadot-v0.9.2', default-features = false }
-pallet-democracy          = { git = 'https://github.com/paritytech/substrate.git', version = '3.0.0', branch = 'polkadot-v0.9.2', default-features = false }
-pallet-elections-phragmen = { git = 'https://github.com/paritytech/substrate.git', version = '4.0.0', branch = 'polkadot-v0.9.2', default-features = false }
-pallet-liquidation      = { path = '../../pallets/liquidation', default-features = false }
-pallet-loans              = { path = '../../pallets/loans', default-features = false }
-pallet-loans-benchmarking = { path = '../../pallets/loans/benchmarking', default-features = false, optional = true }
-pallet-membership         = { git = 'https://github.com/paritytech/substrate.git', version = '3.0.0', branch = 'polkadot-v0.9.2', default-features = false }
-pallet-multisig           = { git = 'https://github.com/paritytech/substrate.git', version = '3.0.0', branch = 'polkadot-v0.9.2', default-features = false }
+pallet-aura                                = { git = 'https://github.com/paritytech/substrate.git', version = '3.0.0', branch = 'polkadot-v0.9.2', default-features = false }
+pallet-balances                            = { git = 'https://github.com/paritytech/substrate.git', version = '3.0.0', branch = 'polkadot-v0.9.2', default-features = false }
+pallet-collective                          = { git = 'https://github.com/paritytech/substrate.git', version = '3.0.0', branch = 'polkadot-v0.9.2', default-features = false }
+pallet-democracy                           = { git = 'https://github.com/paritytech/substrate.git', version = '3.0.0', branch = 'polkadot-v0.9.2', default-features = false }
+pallet-elections-phragmen                  = { git = 'https://github.com/paritytech/substrate.git', version = '4.0.0', branch = 'polkadot-v0.9.2', default-features = false }
+pallet-liquid-staking                      = { path = '../../pallets/liquid-staking', default-features = false }
+pallet-liquidation                         = { path = '../../pallets/liquidation', default-features = false }
+pallet-loans                               = { path = '../../pallets/loans', default-features = false }
+pallet-loans-benchmarking                  = { path = '../../pallets/loans/benchmarking', default-features = false, optional = true }
+pallet-membership                          = { git = 'https://github.com/paritytech/substrate.git', version = '3.0.0', branch = 'polkadot-v0.9.2', default-features = false }
+pallet-multisig                            = { git = 'https://github.com/paritytech/substrate.git', version = '3.0.0', branch = 'polkadot-v0.9.2', default-features = false }
 pallet-prices                              = { path = '../../pallets/prices', default-features = false }
 pallet-scheduler                           = { git = 'https://github.com/paritytech/substrate.git', version = '3.0.0', branch = 'polkadot-v0.9.2', default-features = false }
-pallet-liquid-staking                             = { path = '../../pallets/liquid-staking', default-features = false }
 pallet-sudo                                = { git = 'https://github.com/paritytech/substrate.git', version = '3.0.0', branch = 'polkadot-v0.9.2', default-features = false }
 pallet-timestamp                           = { git = 'https://github.com/paritytech/substrate.git', version = '3.0.0', branch = 'polkadot-v0.9.2', default-features = false }
 pallet-transaction-payment                 = { git = 'https://github.com/paritytech/substrate.git', version = '3.0.0', branch = 'polkadot-v0.9.2', default-features = false }
@@ -156,7 +156,4 @@ std                = [
   'pallet-membership/std',
   'pallet-democracy/std',
   'pallet-scheduler/std',
-  # 'orml-unknown-tokens/std',
-  # 'orml-xtokens/std',
-  # 'orml-xcm-support/std',
-]
+] # 'orml-xcm-support/std',
