@@ -21,9 +21,10 @@ RELAY_CHAIN="kusama"
 VOLUME="chains"
 NODE_KEY="$1"
 KEYSTORE_PATH="$2"
+NODE_NAME="$3"
 
-if [ $# -lt 2 ]; then
-  echo "help: ./collator.sh <NODE_KEY> <KEYSTORE_PATH>" && exit 1
+if [ $# -lt 3 ]; then
+  echo "help: ./collator.sh <NODE_KEY> <KEYSTORE_PATH> <NODE_NAME>" && exit 1
 fi
 
 docker container stop heiko-collator || true
@@ -46,7 +47,7 @@ docker run --restart=always --name heiko-collator \
   parallelfinance/parallel:v1.0.0 \
     -d /data \
     --chain=$PARA_CHAIN \
-    --validator \
+    --collator \
     --parachain-id=$PARA_ID \
     --ws-port=$PARA_WS_PORT \
     --rpc-port=$PARA_RPC_PORT \
@@ -55,23 +56,22 @@ docker run --restart=always --name heiko-collator \
     --ws-external \
     --rpc-external \
     --rpc-cors all \
-    --rpc-methods=Unsafe \
-    --unsafe-rpc-external \
-    --unsafe-ws-external \
-    --force-authoring \
-    --pruning=archive \
+    --pruning archive \
     --wasm-execution=compiled \
     --execution=wasm \
     --listen-addr=/ip4/0.0.0.0/tcp/$PARA_P2P_PORT \
+    --name=$NODE_NAME \
   -- \
     --chain=$RELAY_CHAIN \
     --ws-port=$RELAY_WS_PORT \
     --rpc-port=$RELAY_RPC_PORT \
     --ws-external \
     --rpc-external \
+    --rpc-cors all \
     --wasm-execution=compiled \
     --execution=wasm \
+    --pruning archive \
     --listen-addr=/ip4/0.0.0.0/tcp/$RELAY_P2P_PORT \
-    --no-beefy
+    --name="$NODE_NAME (Embedded Relay)"
 
 # docker logs -f heiko-collator
