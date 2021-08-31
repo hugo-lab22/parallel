@@ -13,18 +13,15 @@
 // limitations under the License.
 
 use cumulus_primitives_core::ParaId;
-use heiko_runtime::{
-    currency::EXISTENTIAL_DEPOSIT,
-    pallet_loans::{InterestRateModel, JumpModel, Market, MarketState},
-};
 use hex_literal::hex;
 use parallel_runtime::{
-    opaque::SessionKeys, BalancesConfig, CollatorSelectionConfig, DemocracyConfig,
-    GeneralCouncilConfig, GeneralCouncilMembershipConfig, GenesisConfig,
-    LiquidStakingAgentMembershipConfig, LiquidStakingConfig, LoansConfig, OracleMembershipConfig,
-    ParachainInfoConfig, SessionConfig, SudoConfig, SystemConfig,
-    TechnicalCommitteeMembershipConfig, TokensConfig, ValidatorFeedersMembershipConfig,
-    VestingConfig, WASM_BINARY,
+    opaque::SessionKeys,
+    pallet_loans::{InterestRateModel, JumpModel, Market, MarketState},
+    BalancesConfig, CollatorSelectionConfig, DemocracyConfig, GeneralCouncilConfig,
+    GeneralCouncilMembershipConfig, GenesisConfig, LiquidStakingAgentMembershipConfig,
+    LiquidStakingConfig, LoansConfig, OracleMembershipConfig, ParachainInfoConfig, SessionConfig,
+    SudoConfig, SystemConfig, TechnicalCommitteeMembershipConfig, TokensConfig,
+    ValidatorFeedersMembershipConfig, VestingConfig, WASM_BINARY,
 };
 use primitives::{network::NetworkType, *};
 use sc_service::ChainType;
@@ -90,13 +87,7 @@ pub fn parallel_dev_config(id: ParaId) -> ChainSpec {
                     } else {
                         vec![(x.clone(), 10_u128.pow(16))]
                     }
-                })
-                .chain(
-                    invulnerables
-                        .iter()
-                        .cloned()
-                        .map(|k| (k.0, EXISTENTIAL_DEPOSIT)),
-                ),
+                }),
             );
             let council = vec![
                 get_account_id_from_seed::<sr25519::Public>("Alice"),
@@ -126,7 +117,7 @@ pub fn parallel_dev_config(id: ParaId) -> ChainSpec {
         Some("parallel-dev"),
         Some(as_properties(NetworkType::Parallel)),
         Extensions {
-            relay_chain: "rococo-local".into(),
+            relay_chain: "westend-local".into(),
             para_id: id.into(),
         },
     )
@@ -200,13 +191,7 @@ pub fn parallel_local_testnet_config(id: ParaId) -> ChainSpec {
                     } else {
                         vec![(x.clone(), 10_u128.pow(16))]
                     }
-                })
-                .chain(
-                    invulnerables
-                        .iter()
-                        .cloned()
-                        .map(|k| (k.0, EXISTENTIAL_DEPOSIT)),
-                ),
+                }),
             );
             let council = vec![
                 "5G3f6iLDU6mbyEiJH8icoLhFy4RZ6TvWUZSkDwtg1nXTV3QK"
@@ -241,7 +226,7 @@ pub fn parallel_local_testnet_config(id: ParaId) -> ChainSpec {
         Some("parallel-local"),
         Some(as_properties(NetworkType::Parallel)),
         Extensions {
-            relay_chain: "westend-local".into(),
+            relay_chain: "westend".into(),
             para_id: id.into(),
         },
     )
