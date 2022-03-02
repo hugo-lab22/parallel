@@ -91,3 +91,15 @@ pub mod fee {
         para_per_second / 10
     }
 }
+
+/// Parachains-related
+pub mod paras {
+
+    pub mod acala {
+        pub const ID: u32 = 2000;
+        pub const ACA_KEY: &[u8] = &[0, 0];
+        pub const AUSD_KEY: &[u8] = &[0, 1];
+        pub const LDOT_KEY: &[u8] = &[0, 3];
+        pub const LCDOT_KEY: &[u8] = &[2, 13];
+    }
+}
