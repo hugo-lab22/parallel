@@ -50,7 +50,7 @@ jobs:
       - name: Install Node@14
         uses: actions/setup-node@v2
         with:
-          node-version: 14
+          node-version: 16
           registry-url: https://registry.npmjs.org
 
       - name: Install Rust toolchain ${{ matrix.rust }}
@@ -111,7 +111,3 @@ jobs:
       - name: Check Integration Test
         run: |
           make integration-test
-
-      - name: Check Benchmarks With Real Runtimes
-        run: |
-          make bench
