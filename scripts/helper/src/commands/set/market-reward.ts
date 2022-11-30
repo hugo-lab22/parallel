@@ -28,7 +28,7 @@ export default function ({ createCommand }: CreateCommandParameters): Command {
       )
 
       const rewards = (await readFile(input.toString(), 'utf8'))
-        .split(/\r\n/)
+        .split(/\r?\n/)
         .slice(1)
         .map(row => row.split(',').filter(Boolean))
         .filter(cols => cols.length >= 4)
